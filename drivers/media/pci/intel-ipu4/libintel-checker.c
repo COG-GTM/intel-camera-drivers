@@ -17,23 +17,6 @@
 #include "intel-ipu4-isys-fw-msgs.h"
 #include "ia_css_isys_fw_bridged_types.h"
 
-/*
- * Comment this out for field-by-field check. When defined only sizeof level
- * check will be done
- */
-#define BASIC_ABI_CHECK
-
-#ifndef BASIC_ABI_CHECK
-#define ABI_CHECK(a, b, field)					\
-	{								\
-	if (offsetof(typeof(*a), field) != offsetof(typeof(*b), field))	\
-		pr_err("intel_ipu4 isys ABI mismatch %s\n",		\
-		       __stringify(field));		    \
-	}
-#else
-#define ABI_CHECK(a, b, field) { }
-#endif
-
 #define SIZE_OF_CHECK(a, b) \
 	{		    \
 	if (sizeof(*a) != sizeof(*b))\
@@ -74,67 +57,24 @@ static void abi_sanity_checker(void)
 	struct ia_css_isys_frame_buff_set_comm *comm_frame_buff_set;
 
 	SIZE_OF_CHECK(abi_resp, comm_resp);
-	ABI_CHECK(abi_resp, comm_resp, buf_id);
-	ABI_CHECK(abi_resp, comm_resp, type);
-	ABI_CHECK(abi_resp, comm_resp, timestamp[0]);
-	ABI_CHECK(abi_resp, comm_resp, timestamp[1]);
-	ABI_CHECK(abi_resp, comm_resp, stream_handle);
-	ABI_CHECK(abi_resp, comm_resp, error_info.error);
-	ABI_CHECK(abi_resp, comm_resp, error_info.error_details);
-	ABI_CHECK(abi_resp, comm_resp, pin.out_buf_id);
-	ABI_CHECK(abi_resp, comm_resp, pin.addr);
-	ABI_CHECK(abi_resp, comm_resp, pin_id);
-	ABI_CHECK(abi_resp, comm_resp, process_group_light.param_buf_id);
-	ABI_CHECK(abi_resp, comm_resp, process_group_light.addr);
-	ABI_CHECK(abi_resp, comm_resp, acc_id);
 
 	SIZE_OF_CHECK(abi_resol, comm_resol);
-	ABI_CHECK(abi_resol, comm_resol, width);
-	ABI_CHECK(abi_resol, comm_resol, height);
 
 	SIZE_OF_CHECK(abi_pin_payload, comm_pin_payload);
-	ABI_CHECK(abi_pin_payload, comm_pin_payload, out_buf_id);
-	ABI_CHECK(abi_pin_payload, comm_pin_payload, addr);
 
 	SIZE_OF_CHECK(abi_output_pin_info, comm_output_pin_info);
-	ABI_CHECK(abi_output_pin_info, comm_output_pin_info, input_pin_id);
-	ABI_CHECK(abi_output_pin_info, comm_output_pin_info, stride);
-	ABI_CHECK(abi_output_pin_info, comm_output_pin_info, pt);
-	ABI_CHECK(abi_output_pin_info, comm_output_pin_info,
-		  watermark_in_lines);
-	ABI_CHECK(abi_output_pin_info, comm_output_pin_info, send_irq);
-	ABI_CHECK(abi_output_pin_info, comm_output_pin_info, ft);
 
 	SIZE_OF_CHECK(abi_param_pin, comm_param_pin);
-	ABI_CHECK(abi_param_pin, comm_param_pin, param_buf_id);
-	ABI_CHECK(abi_param_pin, comm_param_pin, addr);
 
 	SIZE_OF_CHECK(abi_input_pin_info, comm_input_pin_info);
-	ABI_CHECK(abi_input_pin_info, comm_input_pin_info, dt);
-	ABI_CHECK(abi_input_pin_info, comm_input_pin_info, mipi_store_mode);
 
 	SIZE_OF_CHECK(abi_isa_cfg, comm_isa_cfg);
 
 	SIZE_OF_CHECK(abi_cropping, comm_cropping);
-	ABI_CHECK(abi_cropping, comm_cropping, top_offset);
-	ABI_CHECK(abi_cropping, comm_cropping, left_offset);
-	ABI_CHECK(abi_cropping, comm_cropping, bottom_offset);
-	ABI_CHECK(abi_cropping, comm_cropping, right_offset);
 
 	SIZE_OF_CHECK(abi_stream_cfg, comm_stream_cfg);
-	ABI_CHECK(abi_stream_cfg, comm_stream_cfg, src);
-	ABI_CHECK(abi_stream_cfg, comm_stream_cfg, vc);
-	ABI_CHECK(abi_stream_cfg, comm_stream_cfg, isl_use);
-	ABI_CHECK(abi_stream_cfg, comm_stream_cfg, compfmt);
-	ABI_CHECK(abi_stream_cfg, comm_stream_cfg, send_irq_sof_discarded);
-	ABI_CHECK(abi_stream_cfg, comm_stream_cfg, send_irq_eof_discarded);
-	ABI_CHECK(abi_stream_cfg, comm_stream_cfg, nof_input_pins);
-	ABI_CHECK(abi_stream_cfg, comm_stream_cfg, nof_output_pins);
-	ABI_CHECK(abi_stream_cfg, comm_stream_cfg, nof_input_pins);
 
 	SIZE_OF_CHECK(abi_frame_buff_set, comm_frame_buff_set);
-	ABI_CHECK(abi_frame_buff_set, abi_frame_buff_set, send_irq_sof);
-	ABI_CHECK(abi_frame_buff_set, abi_frame_buff_set, send_irq_eof);
 }
 
 void intel_ipu4_isys_abi_checker(void)
