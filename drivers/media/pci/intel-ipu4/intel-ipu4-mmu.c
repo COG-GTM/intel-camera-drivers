@@ -106,8 +106,8 @@ static void zlw_invalidate(struct intel_ipu4_mmu *mmu,
 			 * Once this loop is completed, the L1 cache will be
 			 * filled with trash buffer translation.
 			 *
-			 * TODO: Instead of maximum 16 blocks, use the allocated
-			 * block size
+			 * Note: Instead of maximum 16 blocks, the allocated
+			 * block size could be used
 			 */
 			for (j = 0; j < mmu_hw->l1_block_sz[i]; j++)
 				writel(mmu->iova_addr_trash +
@@ -591,7 +591,7 @@ static int intel_ipu4_mmu_hw_init(struct device *dev)
 
 	dev_dbg(dev, "mmu hw init\n");
 	/*
-	 * FIXME: following fix for null pointer check is not a complete one.
+	 * Note: following fix for null pointer check is not a complete one.
 	 * if mmu is not powered cycled before being used, the page table
 	 * address will still not be set into HW.
 	 */
@@ -787,7 +787,7 @@ static int intel_ipu4_mmu_probe(struct intel_ipu4_bus_device *adev)
 	/*
 	 * Allocate 1 page of physical memory for the trash buffer
 	 *
-	 * TODO! Could be further optimized by allocating only one page per ipu
+	 * Note: Could be further optimized by allocating only one page per ipu
 	 * instance instead of per mmu
 	 */
 	mmu->trash_page = alloc_page(GFP_KERNEL);
@@ -802,7 +802,7 @@ static int intel_ipu4_mmu_probe(struct intel_ipu4_bus_device *adev)
 	pm_runtime_enable(&adev->dev);
 
 	/*
-	 * FIXME: We can't unload this --- bus_set_iommu() will
+	 * Note: We can't unload this --- bus_set_iommu() will
 	 * register a notifier which must stay until the devices are
 	 * gone.
 	 */

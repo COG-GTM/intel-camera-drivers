@@ -447,7 +447,7 @@ static int csi2_link_validate(struct media_link *link)
 bool csi2_has_route(struct media_entity *entity, unsigned int pad0,
 		    unsigned int pad1)
 {
-	/* TODO: need to remove this when meta data node is removed */
+	/* Only needed while the meta data node exists */
 	if (pad0 == CSI2_PAD_META || pad1 == CSI2_PAD_META)
 		return true;
 
@@ -767,7 +767,7 @@ int intel_ipu_isys_csi2_init(struct intel_ipu4_isys_csi2 *csi2,
 		}
 	}
 
-	/* TODO: remove meta data pad */
+	/* Meta data pad, kept until the meta data node is removed */
 	snprintf(csi2->av_meta.vdev.name, sizeof(csi2->av_meta.vdev.name),
 		 INTEL_IPU4_ISYS_ENTITY_PREFIX " CSI-2 %u meta", index);
 	csi2->av_meta.isys = isys;

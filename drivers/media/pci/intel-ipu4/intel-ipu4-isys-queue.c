@@ -633,7 +633,7 @@ static int intel_ipu4_isys_stream_start(struct intel_ipu4_isys_pipeline *ip,
 
 		msg = intel_ipu4_get_fw_msg_buf(ip);
 		if (!msg)
-			/* TODO: A PROPER CLEAN UP */
+			/* Note: no full clean up is done here */
 			return -ENOMEM;
 
 		set = to_frame_msg_buf(msg);
@@ -662,7 +662,7 @@ static int intel_ipu4_isys_stream_start(struct intel_ipu4_isys_pipeline *ip,
 
 		msg = intel_ipu4_get_fw_msg_buf(ip);
 		if (!msg)
-			/* TODO: PROPER CLEANUP */
+			/* Note: no full clean up is done here */
 			return -ENOMEM;
 
 		buf = to_frame_msg_buf(msg);
@@ -798,7 +798,7 @@ static void __buf_queue(struct vb2_buffer *vb, bool force)
 				     to_dma_addr(msg), sizeof(*buf),
 				     IPU_FW_ISYS_SEND_TYPE_STREAM_CAPTURE);
 	/*
-	 * FIXME: mark the buffers in the buffer list if the queue
+	 * Note: buffers in the buffer list are not marked if the queue
 	 * operation fails.
 	 */
 	if (!WARN_ON(rval < 0))

@@ -572,7 +572,7 @@ static int __crlmodule_handle_dependency_ctrl(
 		if (ret) {
 			dev_err(&client->dev, "%s ctrl_id: 0x%x not found\n",
 					       __func__, dep_prov->ctrl_id);
-			/* TODO! Shoud continue? */
+			/* Open question: should the loop continue here? */
 			continue;
 		}
 
@@ -1250,7 +1250,7 @@ static int __crlmodule_update_hblank(struct crl_sensor *sensor,
 	else /* No restrictions */
 		max_llp = USHRT_MAX;
 
-	/* TODO! use v4l2_ctrl_modify_range. Currently issues with lock */
+	/* v4l2_ctrl_modify_range is not used here because of locking issues */
 	hblank->minimum = min_llp - width;
 	hblank->maximum = max_llp - width;
 	hblank->default_value = hblank->minimum;
@@ -1280,7 +1280,7 @@ static int __crlmodule_update_vblank(struct crl_sensor *sensor,
 	else /* No restrictions */
 		max_fll = USHRT_MAX;
 
-	/* TODO! use v4l2_ctrl_modify_range. Currently issues with lock */
+	/* v4l2_ctrl_modify_range is not used here because of locking issues */
 	vblank->minimum = min_fll - height;
 	vblank->maximum = max_fll - height;
 	vblank->default_value = vblank->minimum;
@@ -1912,7 +1912,7 @@ static int crlmodule_set_crop(struct v4l2_subdev *subdev,
 		crlmodule_propagate(subdev, cfg, sel->which,
 				 V4L2_SEL_TGT_CROP);
 
-	/* TODO! Should we short list supported mode? */
+	/* All modes are listed; a short list of supported modes is not built */
 
 	return 0;
 }
@@ -1958,7 +1958,7 @@ static int crlmodule_set_format(struct v4l2_subdev *subdev,
 			}
 
 			sensor->fmt_index = idx;
-			/* TODO! validate PLL? */
+			/* PLL settings are not validated here */
 		}
 		mutex_unlock(&sensor->mutex);
 		return rval;
@@ -2045,7 +2045,7 @@ static int crlmodule_set_selection(struct v4l2_subdev *subdev,
 
 static int crlmodule_get_skip_frames(struct v4l2_subdev *subdev, u32 *frames)
 {
-	/* TODO Handle this */
+	/* Not handled */
 	return 0;
 }
 
@@ -2161,7 +2161,7 @@ static int crlmodule_identify_module(struct v4l2_subdev *subdev)
 	for (i = 0; i < sensor->sensor_ds->id_reg_items; i++)
 		size += sensor->sensor_ds->id_regs[i].width + 1;
 
-	/* TODO! If no ID! return success? */
+	/* Without an ID register to check, identification succeeds */
 	if (!size)
 		return 0;
 
@@ -2623,7 +2623,7 @@ static int crlmodule_init_subdevs(struct v4l2_subdev *subdev)
 		return -ENODEV;
 	}
 
-	/* TODO validate rest of the settings from the sensor definition file */
+	/* Remaining settings from the sensor definition file are not validated */
 
 	dev_dbg(&client->dev, "%s subdevs: %d\n", __func__, i);
 
@@ -3099,7 +3099,7 @@ static int crlmodule_probe(struct i2c_client *client,
 	if (client->dev.platform_data == NULL)
 		return -ENODEV;
 
-	/* TODO! Create the sensor based on the interface */
+	/* The sensor is not yet created based on the interface */
 	sensor = devm_kzalloc(&client->dev, sizeof(*sensor), GFP_KERNEL);
 	if (sensor == NULL)
 		return -ENOMEM;

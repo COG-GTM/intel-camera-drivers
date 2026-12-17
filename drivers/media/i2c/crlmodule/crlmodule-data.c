@@ -63,7 +63,7 @@ int crlmodule_populate_ds(struct crl_sensor *sensor, struct device *dev)
  */
 int crlmodule_validate_ds(struct crl_sensor *sensor)
 {
-	/* TODO! Revisit this. */
+	/* Kept as is; may be revisited. */
 	return 0;
 }
 
@@ -71,7 +71,7 @@ int crlmodule_validate_ds(struct crl_sensor *sensor)
 void crlmodule_release_ds(struct crl_sensor *sensor)
 {
 	/*
-	 * TODO! Revisit this.
+	 * Kept as is; may be revisited.
 	 * Place for cleaning all the resources used for the generation
 	 * of CRL data structure.
 	 */

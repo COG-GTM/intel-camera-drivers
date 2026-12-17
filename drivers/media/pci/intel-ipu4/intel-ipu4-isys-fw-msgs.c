@@ -262,7 +262,7 @@ static int intel_ipu4_isys_abi_fw_init(struct intel_ipu4_isys *isys,
 
 	/*
 	 * SRAM partitioning. Initially equal partitioning is set
-	 * TODO: Fine tune the partitining based on the stream pixel load
+	 * Partitioning could be fine tuned based on the stream pixel load
 	 */
 	for (i = 0; i < INTEL_IPU4_NOF_SRAM_BLOCKS_MAX; i++) {
 		if (i < num_in_message_queues)

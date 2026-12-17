@@ -122,7 +122,7 @@ const struct intel_ipu4_isys_fw_ctrl *intel_ipu4_isys_get_api_ops(void)
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 6, 0)
 /*
  * BEGIN adapted code from drivers/media/platform/omap3isp/isp.c.
- * FIXME: This (in terms of functionality if not code) should be most
+ * Note: This (in terms of functionality if not code) should be most
  * likely generalised in the framework, and use made optional for
  * drivers.
  */

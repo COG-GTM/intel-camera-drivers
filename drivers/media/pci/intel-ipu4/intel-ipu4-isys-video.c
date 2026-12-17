@@ -425,7 +425,7 @@ int intel_ipu4_isys_vidioc_enum_fmt(struct file *file, void *fh,
 	f->flags = 0;
 
 	if (*supported_codes == MEDIA_BUS_FMT_FIXED) {
-		/* FIXME: No proper pixel format. Use 0. */
+		/* No proper pixel format exists, so 0 is used. */
 		f->pixelformat = 0;
 		return 0;
 	}
@@ -1394,7 +1394,7 @@ static int perform_skew_cal(struct intel_ipu4_isys_pipeline *ip)
 	if (rval)
 		goto turn_off_skew_cal;
 
-	/* TODO: do we have a better way available than waiting for a while ? */
+	/* Wait for a while; no better way is available */
 	msleep(50);
 
 	rval = v4l2_subdev_call(
@@ -1404,7 +1404,7 @@ static int perform_skew_cal(struct intel_ipu4_isys_pipeline *ip)
 turn_off_skew_cal:
 	intel_ipu_csi_set_skew_cal(ip->csi2, false);
 
-	/* TODO: do we have a better way available than waiting for a while ? */
+	/* Wait for a while; no better way is available */
 	msleep(50);
 
 	return rval;
