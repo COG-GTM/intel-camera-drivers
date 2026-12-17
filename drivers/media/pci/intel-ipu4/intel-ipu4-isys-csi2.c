@@ -584,7 +584,7 @@ void intel_ipu4_isys_csi2_isr(struct intel_ipu4_isys_csi2 *csi2)
 		intel_ipu4_isys_register_errors(csi2);
 
 	/*
-	* TODO: these below could separate to common?
+	* Note: these below could be moved to common code.
 	*/
 	for (i = 0; i < NR_OF_CSI2_VC; i++) {
 		if ((status & CSI2_IRQ_FS_VC(i)))
