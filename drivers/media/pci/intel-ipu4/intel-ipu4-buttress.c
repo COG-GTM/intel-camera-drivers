@@ -1195,7 +1195,8 @@ static int intel_ipu4_buttress_clk_set_rate(
 	 * 1	40	32	2	24
 	 * 1	65	48	1	26
 	 *
-	 * Note: 24 MHz is configured for now.
+	 * Only the requested rate is stored here; the PLL is programmed
+	 * for it when the clock is enabled.
 	 */
 	ck->rate = rate;
 
